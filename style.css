@@ -1,0 +1,461 @@
+/* ==========================================================================
+   1. VARIÁVEIS DE TEMA (Design System / Dark Mode - Rota Financeira)
+   ========================================================================== */
+:root {
+  /* Paleta Concreto / Asfalto */
+  --asfalto: #17171A;
+  --concreto: #232327;
+  --concreto-2: #2C2C31;
+  --linha: #3A3A40;
+
+  /* Cores de Ação e Status */
+  --laranja: #FF7A1A;
+  --laranja-escuro: #C95C0F;
+  --amarelo: #FFC145;
+  --verde: #3DDC97;
+  --vermelho: #FF4757;
+
+  /* Tipografia */
+  --texto: #F2F0EA;
+  --texto-sutil: #9A9AA2;
+  --texto-fraco: #6B6B72;
+
+  /* Fontes */
+  --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Oswald', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+}
+
+/* ==========================================================================
+   2. RESET & ESTILOS BASE
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--asfalto);
+  color: var(--texto);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+#app-root {
+  padding: 20px 16px 60px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Classes utilitárias de fonte */
+.disp {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   3. CABEÇALHO E SELETOR DE MÊS
+   ========================================================================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.brand p {
+  font-size: 11px;
+  color: var(--texto-sutil);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Seletor de mês estilo "Placa de Moto" */
+.plate {
+  background: var(--concreto);
+  border: 2px solid var(--linha);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+}
+
+.plate button {
+  background: none;
+  border: none;
+  color: var(--texto-sutil);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 16px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.plate button:hover {
+  background: var(--concreto-2);
+  color: var(--texto);
+}
+
+.plate .mes-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 10px;
+  min-width: 108px;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   4. CARTÕES DE RESUMO (GANHOS, GASTOS, SALDO)
+   ========================================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.card {
+  background: var(--concreto);
+  border-radius: 10px;
+  padding: 12px 10px;
+  border: 1px solid var(--linha);
+}
+
+.card .lbl {
+  font-size: 10.5px;
+  color: var(--texto-sutil);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.card .val {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.card.ganho .val { color: var(--verde); }
+.card.gasto .val { color: var(--vermelho); }
+.card.saldo .val.pos { color: var(--verde); }
+.card.saldo .val.neg { color: var(--vermelho); }
+
+/* RESPONSIVO PARA SMARTPHONES MENORES */
+@media (max-width: 420px) {
+  .card .val {
+    font-size: 14px;
+  }
+}
+
+/* ==========================================================================
+   5. MEDIDOR / GAUGE (CONSUMO COM A MOTO)
+   ========================================================================== */
+.gauge-wrap {
+  background: var(--concreto);
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  padding: 18px 18px 14px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.gauge-svg {
+  width: 130px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+.gauge-text h3 {
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: var(--texto-sutil);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gauge-text .big {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.gauge-text .sub {
+  font-size: 11.5px;
+  color: var(--texto-fraco);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   6. ABAS & FORMULÁRIO DE CADASTRO
+   ========================================================================== */
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texto-sutil);
+  letter-spacing: 0.08em;
+  margin: 22px 0 10px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 9px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--linha);
+  background: var(--concreto);
+  color: var(--texto-sutil);
+  transition: all 0.15s ease-in-out;
+}
+
+.tab.active.ganho {
+  background: rgba(61, 220, 151, 0.14);
+  border-color: var(--verde);
+  color: var(--verde);
+}
+
+.tab.active.gasto {
+  background: rgba(255, 71, 87, 0.14);
+  border-color: var(--vermelho);
+  color: var(--vermelho);
+}
+
+.form-card {
+  background: var(--concreto);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 22px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.form-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-field label {
+  font-size: 10.5px;
+  color: var(--texto-sutil);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.form-field input, 
+.form-field select {
+  background: var(--asfalto);
+  border: 1px solid var(--linha);
+  border-radius: 7px;
+  color: var(--texto);
+  padding: 9px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  width: 100%;
+}
+
+.form-field input:focus, 
+.form-field select:focus {
+  outline: none;
+  border-color: var(--laranja);
+}
+
+.add-btn {
+  width: 100%;
+  padding: 11px 0;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  background: var(--laranja);
+  color: #1A1006;
+  transition: background 0.15s;
+}
+
+.add-btn:hover {
+  background: var(--laranja-escuro);
+}
+
+.add-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   7. BARRAS DE CATEGORIA DE GASTOS
+   ========================================================================== */
+.cat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.cat-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cat-bar-row .cat-name {
+  font-size: 12.5px;
+  width: 108px;
+  flex-shrink: 0;
+  color: var(--texto-sutil);
+}
+
+.cat-bar-track {
+  flex: 1;
+  height: 8px;
+  background: var(--concreto-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cat-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.cat-bar-row .cat-val {
+  font-size: 12px;
+  width: 64px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   8. LISTA DE LANÇAMENTOS DO MÊS
+   ========================================================================== */
+.empty {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--texto-fraco);
+  font-size: 13px;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.entry-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.entry-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-desc {
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entry-meta {
+  font-size: 11px;
+  color: var(--texto-fraco);
+  margin-top: 2px;
+}
+
+.entry-val {
+  font-size: 14.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.entry-val.ganho { color: var(--verde); }
+.entry-val.gasto { color: var(--vermelho); }
+
+.entry-del {
+  background: none;
+  border: none;
+  color: var(--texto-fraco);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 6px;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: color 0.15s;
+}
+
+.entry-del:hover {
+  color: var(--vermelho);
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--texto-fraco);
+  margin-top: 26px;
+  line-height: 1.6;
+}

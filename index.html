@@ -1,0 +1,767 @@
+<div id="app-root"></div>
+<style>
+
+  /* ============================================================
+     1. VARIÁVEIS DE COR (design tokens do "painel de moto")
+     ============================================================ */
+  :root {
+    /* fundo e superfícies */
+    --asfalto: #17171A;
+    --concreto: #232327;
+    --concreto-2: #2C2C31;
+    --linha: #3A3A40;
+
+    /* cores de destaque */
+    --laranja: #FF7A1A;
+    --laranja-escuro: #C95C0F;
+    --amarelo: #FFC145;
+    --verde: #3DDC97;
+    --vermelho: #FF4757;
+
+    /* texto */
+    --texto: #F2F0EA;
+    --texto-sutil: #9A9AA2;
+    --texto-fraco: #6B6B72;
+  }
+
+  /* ============================================================
+     2. RESET E BASE
+     ============================================================ */
+  * {
+    box-sizing: border-box;
+  }
+
+  #app-root {
+    max-width: 760px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+    background: var(--asfalto);
+    color: var(--texto);
+    font-family: 'Work Sans', -apple-system, sans-serif;
+  }
+
+  /* classes utilitárias de tipografia, usadas em várias seções */
+  .disp {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .mono {
+    font-family: 'Roboto Mono', monospace;
+  }
+
+  /* ============================================================
+     3. CABEÇALHO (marca + seletor de mês estilo placa)
+     ============================================================ */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .brand p {
+    margin: 0;
+    color: var(--texto-sutil);
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .plate {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border: 2px solid var(--linha);
+    border-radius: 6px;
+    background: var(--concreto);
+  }
+
+  .plate button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: var(--texto-sutil);
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .plate button:hover {
+    background: var(--concreto-2);
+    color: var(--texto);
+  }
+
+  .plate .mes-label {
+    min-width: 108px;
+    padding: 0 10px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  /* ============================================================
+     4. CARTÕES DE RESUMO (ganhos / gastos / saldo)
+     ============================================================ */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .card {
+    padding: 12px 10px;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    background: var(--concreto);
+  }
+
+  .card .lbl {
+    margin-bottom: 6px;
+    color: var(--texto-sutil);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .card .val {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .card.ganho .val { color: var(--verde); }
+  .card.gasto .val { color: var(--vermelho); }
+  .card.saldo .val.pos { color: var(--verde); }
+  .card.saldo .val.neg { color: var(--vermelho); }
+
+  /* ============================================================
+     5. MEDIDOR (elemento de assinatura: velocímetro/gauge)
+     ============================================================ */
+  .gauge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 18px;
+    padding: 18px 18px 14px;
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    background: var(--concreto);
+  }
+
+  .gauge-svg {
+    flex-shrink: 0;
+    width: 130px;
+    height: 88px;
+  }
+
+  .gauge-text h3 {
+    margin: 0 0 4px;
+    color: var(--texto-sutil);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .gauge-text .big {
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .gauge-text .sub {
+    margin-top: 4px;
+    color: var(--texto-fraco);
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  /* ============================================================
+     6. TÍTULOS DE SEÇÃO (reutilizados entre blocos)
+     ============================================================ */
+  .section-title {
+    margin: 22px 0 10px;
+    color: var(--texto-sutil);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  /* ============================================================
+     7. ABAS (Ganho / Gasto)
+     ============================================================ */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 9px 0;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    background: var(--concreto);
+    color: var(--texto-sutil);
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tab.active.ganho {
+    border-color: var(--verde);
+    background: rgba(61, 220, 151, 0.14);
+    color: var(--verde);
+  }
+
+  .tab.active.gasto {
+    border-color: var(--vermelho);
+    background: rgba(255, 71, 87, 0.14);
+    color: var(--vermelho);
+  }
+
+  /* ============================================================
+     8. FORMULÁRIO DE NOVO LANÇAMENTO
+     ============================================================ */
+  .form-card {
+    margin-bottom: 22px;
+    padding: 14px;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    background: var(--concreto);
+  }
+
+  .form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .form-field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-field label {
+    color: var(--texto-sutil);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .form-field input,
+  .form-field select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--linha);
+    border-radius: 7px;
+    background: var(--asfalto);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus {
+    border-color: var(--laranja);
+    outline: none;
+  }
+
+  .add-btn {
+    width: 100%;
+    padding: 11px 0;
+    border: none;
+    border-radius: 8px;
+    background: var(--laranja);
+    color: #1A1006;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .add-btn:hover {
+    background: var(--laranja-escuro);
+  }
+
+  .add-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* ============================================================
+     9. GASTOS POR CATEGORIA (barras horizontais)
+     ============================================================ */
+  .cat-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .cat-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cat-bar-row .cat-name {
+    flex-shrink: 0;
+    width: 108px;
+    color: var(--texto-sutil);
+    font-size: 12.5px;
+  }
+
+  .cat-bar-track {
+    flex: 1;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--concreto-2);
+  }
+
+  .cat-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .cat-bar-row .cat-val {
+    flex-shrink: 0;
+    width: 64px;
+    font-size: 12px;
+    text-align: right;
+  }
+
+  /* ============================================================
+     10. LISTA DE LANÇAMENTOS
+     ============================================================ */
+  .empty {
+    padding: 30px 10px;
+    color: var(--texto-fraco);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 4px;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .entry:last-child {
+    border-bottom: none;
+  }
+
+  .entry-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .entry-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .entry-desc {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .entry-meta {
+    margin-top: 2px;
+    color: var(--texto-fraco);
+    font-size: 11px;
+  }
+
+  .entry-val {
+    flex-shrink: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .entry-val.ganho { color: var(--verde); }
+  .entry-val.gasto { color: var(--vermelho); }
+
+  .entry-del {
+    flex-shrink: 0;
+    padding: 4px 6px;
+    border: none;
+    background: none;
+    color: var(--texto-fraco);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .entry-del:hover {
+    color: var(--vermelho);
+  }
+
+  /* ============================================================
+     11. RODAPÉ
+     ============================================================ */
+  .footer-note {
+    margin-top: 26px;
+    color: var(--texto-fraco);
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* ============================================================
+     12. RESPONSIVO
+     ============================================================ */
+  @media (max-width: 420px) {
+    .card .val {
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+
+<script type="text/babel">
+const { useState, useEffect, useMemo, useCallback } = React;
+
+const CATS_GASTO = [
+  { id: 'combustivel', label: 'Combustível', color: '#FF7A1A' },
+  { id: 'manutencao', label: 'Manutenção', color: '#FF4757' },
+  { id: 'pecas', label: 'Peças/Óleo', color: '#FFC145' },
+  { id: 'seguro', label: 'Seguro', color: '#8E7CF0' },
+  { id: 'aluguel', label: 'Aluguel/Financ. moto', color: '#5AB8E8' },
+  { id: 'documentacao', label: 'IPVA/Documentação', color: '#6B6B72' },
+  { id: 'alimentacao', label: 'Alimentação', color: '#3DDC97' },
+  { id: 'outros', label: 'Outros', color: '#9A9AA2' },
+];
+const CAT_MAP = Object.fromEntries(CATS_GASTO.map(c => [c.id, c]));
+
+function monthKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+}
+function monthLabel(d) {
+  const meses = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+  return `${meses[d.getMonth()]} ${d.getFullYear()}`;
+}
+function fmtMoney(v) {
+  return v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+}
+function todayISO() {
+  const d = new Date();
+  return d.toISOString().slice(0,10);
+}
+function fmtDateShort(iso) {
+  const [y,m,d] = iso.split('-');
+  return `${d}/${m}`;
+}
+
+const STORAGE_KEY = 'motoboy-entries-v1';
+
+function Gauge({ pct }) {
+  // semicircle gauge 0-100, needle
+  const clamped = Math.max(0, Math.min(100, pct));
+  const angle = -90 + (clamped/100)*180; // -90 to 90
+  const rad = (angle * Math.PI) / 180;
+  const cx = 65, cy = 78, r = 55;
+  const nx = cx + r*0.78*Math.sin(rad);
+  const ny = cy - r*0.78*Math.cos(rad);
+  const color = clamped < 40 ? '#3DDC97' : clamped < 70 ? '#FFC145' : '#FF4757';
+
+  // arc segments
+  const describeArc = (startAngle, endAngle, radius) => {
+    const s = (startAngle * Math.PI)/180, e = (endAngle*Math.PI)/180;
+    const x1 = cx + radius*Math.sin(s), y1 = cy - radius*Math.cos(s);
+    const x2 = cx + radius*Math.sin(e), y2 = cy - radius*Math.cos(e);
+    const large = endAngle - startAngle > 180 ? 1 : 0;
+    return `M ${x1} ${y1} A ${radius} ${radius} 0 ${large} 1 ${x2} ${y2}`;
+  };
+
+  return (
+    <svg className="gauge-svg" viewBox="0 0 130 90">
+      <path d={describeArc(-90, 90, r)} fill="none" stroke="#3A3A40" strokeWidth="11" strokeLinecap="round" />
+      <path d={describeArc(-90, -90 + (clamped/100)*180, r)} fill="none" stroke={color} strokeWidth="11" strokeLinecap="round" />
+      <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#F2F0EA" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx={cx} cy={cy} r="4.5" fill="#F2F0EA" />
+      <text x="10" y="87" fontSize="8" fill="#6B6B72" fontFamily="Roboto Mono">0%</text>
+      <text x="108" y="87" fontSize="8" fill="#6B6B72" fontFamily="Roboto Mono">100%</text>
+    </svg>
+  );
+}
+
+function App() {
+  const [entries, setEntries] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+  const [monthDate, setMonthDate] = useState(new Date());
+  const [tab, setTab] = useState('gasto');
+  const [saving, setSaving] = useState(false);
+
+  const [desc, setDesc] = useState('');
+  const [value, setValue] = useState('');
+  const [cat, setCat] = useState('combustivel');
+  const [date, setDate] = useState(todayISO());
+
+  // load
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await window.storage.get(STORAGE_KEY, false);
+        if (res && res.value) {
+          setEntries(JSON.parse(res.value));
+        }
+      } catch (e) {
+        // no data yet
+      } finally {
+        setLoaded(true);
+      }
+    })();
+  }, []);
+
+  const persist = useCallback(async (next) => {
+    setSaving(true);
+    try {
+      await window.storage.set(STORAGE_KEY, JSON.stringify(next), false);
+    } catch (e) {
+      console.error('Erro ao salvar', e);
+    } finally {
+      setSaving(false);
+    }
+  }, []);
+
+  const mk = monthKey(monthDate);
+  const monthEntries = useMemo(
+    () => entries.filter(e => e.date.slice(0,7) === mk).sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id),
+    [entries, mk]
+  );
+
+  const totalGanho = useMemo(() => monthEntries.filter(e=>e.type==='ganho').reduce((s,e)=>s+e.value,0), [monthEntries]);
+  const totalGasto = useMemo(() => monthEntries.filter(e=>e.type==='gasto').reduce((s,e)=>s+e.value,0), [monthEntries]);
+  const saldo = totalGanho - totalGasto;
+
+  const gastoMoto = useMemo(() =>
+    monthEntries.filter(e => e.type==='gasto' && (e.cat==='combustivel'||e.cat==='manutencao'||e.cat==='pecas'))
+      .reduce((s,e)=>s+e.value,0), [monthEntries]);
+  const pctMoto = totalGanho > 0 ? (gastoMoto/totalGanho)*100 : (gastoMoto > 0 ? 100 : 0);
+
+  const catTotals = useMemo(() => {
+    const m = {};
+    monthEntries.filter(e=>e.type==='gasto').forEach(e => { m[e.cat] = (m[e.cat]||0) + e.value; });
+    return CATS_GASTO.map(c => ({ ...c, total: m[c.id] || 0 })).filter(c => c.total > 0).sort((a,b)=>b.total-a.total);
+  }, [monthEntries]);
+  const maxCat = catTotals.length ? catTotals[0].total : 1;
+
+  const changeMonth = (delta) => {
+    const d = new Date(monthDate);
+    d.setMonth(d.getMonth() + delta);
+    setMonthDate(d);
+  };
+
+  const addEntry = () => {
+    const num = parseFloat(value.replace(',', '.'));
+    if (!num || num <= 0 || !date) return;
+    const newEntry = {
+      id: Date.now(),
+      type: tab,
+      value: num,
+      desc: desc.trim() || (tab === 'ganho' ? 'Corridas/entregas' : CAT_MAP[cat].label),
+      cat: tab === 'gasto' ? cat : null,
+      date,
+    };
+    const next = [...entries, newEntry];
+    setEntries(next);
+    persist(next);
+    setDesc('');
+    setValue('');
+  };
+
+  const deleteEntry = (id) => {
+    const next = entries.filter(e => e.id !== id);
+    setEntries(next);
+    persist(next);
+  };
+
+  if (!loaded) {
+    return <div style={{textAlign:'center', padding:'60px 0', color:'#9A9AA2', fontSize:'13px'}}>Carregando seus dados...</div>;
+  }
+
+  return (
+    <div>
+      <div className="header">
+        <div className="brand">
+          <svg className="brand-icon" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="23" fill="#232327" stroke="#3A3A40" strokeWidth="1.5"/>
+            <path d="M10 32c0-2 2-3 4-3h4l3-6h6l2 4h3c3 0 5 2 5 5" stroke="#FF7A1A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+            <circle cx="15" cy="33" r="3.5" stroke="#F2F0EA" strokeWidth="2"/>
+            <circle cx="33" cy="33" r="3.5" stroke="#F2F0EA" strokeWidth="2"/>
+          </svg>
+          <div>
+            <h1 className="disp">Rota Financeira</h1>
+            <p>controle de ganhos e gastos com a moto</p>
+          </div>
+        </div>
+        <div className="plate">
+          <button onClick={() => changeMonth(-1)}>‹</button>
+          <span className="mono mes-label">{monthLabel(monthDate)}</span>
+          <button onClick={() => changeMonth(1)}>›</button>
+        </div>
+      </div>
+
+      <div className="cards">
+        <div className="card ganho">
+          <div className="lbl disp">Ganhos</div>
+          <div className="val mono">{fmtMoney(totalGanho)}</div>
+        </div>
+        <div className="card gasto">
+          <div className="lbl disp">Gastos</div>
+          <div className="val mono">{fmtMoney(totalGasto)}</div>
+        </div>
+        <div className="card saldo">
+          <div className="lbl disp">Saldo</div>
+          <div className={`val mono ${saldo >= 0 ? 'pos' : 'neg'}`}>{fmtMoney(saldo)}</div>
+        </div>
+      </div>
+
+      <div className="gauge-wrap">
+        <Gauge pct={pctMoto} />
+        <div className="gauge-text">
+          <h3 className="disp">Consumo da renda com a moto</h3>
+          <p className="big mono">{pctMoto.toFixed(0)}%</p>
+          <p className="sub">Combustível + manutenção + peças = {fmtMoney(gastoMoto)} do que entrou este mês.</p>
+        </div>
+      </div>
+
+      <div className="section-title disp">Novo lançamento</div>
+      <div className="tabs">
+        <div className={`tab ganho ${tab==='ganho' ? 'active' : ''}`} onClick={() => setTab('ganho')}>+ Ganho</div>
+        <div className={`tab gasto ${tab==='gasto' ? 'active' : ''}`} onClick={() => setTab('gasto')}>− Gasto</div>
+      </div>
+      <div className="form-card">
+        <div className="form-row">
+          <div className="form-field">
+            <label>Descrição</label>
+            <input
+              type="text"
+              placeholder={tab==='ganho' ? 'Ex: Corridas do dia' : 'Ex: Troca de óleo'}
+              value={desc}
+              onChange={e => setDesc(e.target.value)}
+            />
+          </div>
+        </div>
+        <div className="form-row">
+          <div className="form-field">
+            <label>Valor (R$)</label>
+            <input type="text" inputMode="decimal" placeholder="0,00" value={value} onChange={e => setValue(e.target.value)} />
+          </div>
+          <div className="form-field">
+            <label>Data</label>
+            <input type="date" value={date} onChange={e => setDate(e.target.value)} />
+          </div>
+        </div>
+        {tab === 'gasto' && (
+          <div className="form-row">
+            <div className="form-field">
+              <label>Categoria</label>
+              <select value={cat} onChange={e => setCat(e.target.value)}>
+                {CATS_GASTO.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+              </select>
+            </div>
+          </div>
+        )}
+        <button className="add-btn" onClick={addEntry} disabled={!value}>
+          {tab === 'ganho' ? 'Adicionar ganho' : 'Adicionar gasto'}
+        </button>
+      </div>
+
+      {catTotals.length > 0 && (
+        <React.Fragment>
+          <div className="section-title disp">Gastos por categoria</div>
+          <div className="cat-bars">
+            {catTotals.map(c => (
+              <div className="cat-bar-row" key={c.id}>
+                <div className="cat-name">{c.label}</div>
+                <div className="cat-bar-track">
+                  <div className="cat-bar-fill" style={{ width: `${(c.total/maxCat)*100}%`, background: c.color }} />
+                </div>
+                <div className="cat-val mono">{fmtMoney(c.total)}</div>
+              </div>
+            ))}
+          </div>
+        </React.Fragment>
+      )}
+
+      <div className="section-title disp">Lançamentos do mês</div>
+      {monthEntries.length === 0 ? (
+        <div className="empty">Nenhum lançamento neste mês ainda.<br/>Adicione um ganho ou gasto acima.</div>
+      ) : (
+        <div>
+          {monthEntries.map(e => (
+            <div className="entry" key={e.id}>
+              <div className="entry-dot" style={{ background: e.type==='ganho' ? '#3DDC97' : (CAT_MAP[e.cat] ? CAT_MAP[e.cat].color : '#9A9AA2') }} />
+              <div className="entry-info">
+                <div className="entry-desc">{e.desc}</div>
+                <div className="entry-meta mono">{fmtDateShort(e.date)}{e.cat ? ` · ${CAT_MAP[e.cat].label}` : ''}</div>
+              </div>
+              <div className={`entry-val mono ${e.type}`}>{e.type==='ganho' ? '+' : '−'}{fmtMoney(e.value)}</div>
+              <button className="entry-del" onClick={() => deleteEntry(e.id)} title="Excluir">✕</button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="footer-note">
+        Seus dados ficam salvos neste dispositivo/artefato{saving ? ' · salvando...' : ''}.
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('app-root')).render(<App />);
+</script>
